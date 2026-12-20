@@ -484,7 +484,7 @@ CEvaluationBase* CScanEvaluation::FindOptimumShiftAndSqueeze(novac::LogContext c
     return newEvaluator;
 }
 
-void CScanEvaluation::ValidateSetup(novac::LogContext context, const novac::CFitWindow& window)
+void CScanEvaluation::ValidateSetup(novac::LogContext /*context*/, const novac::CFitWindow& window)
 {
     if (window.fitHigh <= window.fitLow)
     {

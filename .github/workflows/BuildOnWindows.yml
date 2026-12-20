@@ -23,15 +23,24 @@ jobs:
       uses: actions/checkout@v5
       with:
         submodules: recursive
+    # vcpkg only reuses a cached package whose ABI hash matches, so an outdated cache is harmless.
     - name: Restore the vcpkg package cache
-      uses: actions/cache@v4
+      id: vcpkg-cache
+      uses: actions/cache/restore@v4
       with:
         path: vcpkg-cache
-        key: vcpkg-poco-x64-windows-${{ hashFiles('.github/workflows/BuildOnWindows.yml') }}
+        key: vcpkg-poco-net-util-xml-x64-windows
     - name: Install Poco
       run: |
         New-Item -ItemType Directory -Force vcpkg-cache | Out-Null
-        vcpkg install poco:x64-windows
+        vcpkg install "poco[net,util,xml]:x64-windows"
+    # Saved right after the install, so that a failing build does not rebuild Poco next time.
+    - name: Save the vcpkg package cache
+      if: steps.vcpkg-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: vcpkg-cache
+        key: vcpkg-poco-net-util-xml-x64-windows
     - name: Run CMake to Create Project Files
       run: cmake -G "Visual Studio 18 2026" -A x64 -B build -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" .
     - name: Build

@@ -3,6 +3,7 @@
 
 #include "CCriticalSection.h"
 #include <memory>
+#include <mutex>
 
 namespace novac
 {

@@ -130,12 +130,12 @@ static void ArchiveSettingsFiles(const Configuration::CUserConfiguration& userSe
     writer.WriteProcessingFile(processingOutputFile, userSettings);
 
     Common common;
-    Common::CopyFile(common.m_exePath + "configuration/setup.xml", setupOutputFile);
+    Common::CopyFileTo(common.m_exePath + "configuration/setup.xml", setupOutputFile);
     for (size_t k = 0; k < s_setup.NumberOfInstruments(); ++k)
     {
         novac::CString serial(s_setup.m_instrument[k].m_serial);
 
-        Common::CopyFile(common.m_exePath + "configuration/" + serial + ".exml", confCopyDir + serial + ".exml");
+        Common::CopyFileTo(common.m_exePath + "configuration/" + serial + ".exml", confCopyDir + serial + ".exml");
     }
 }
 

@@ -13,6 +13,7 @@
 #include <SpectralEvaluation/ThreadUtils.h>
 #include <Poco/Net/FTPClientSession.h>
 #include <Poco/Net/NetException.h>
+#include <thread>
 #include <Poco/Path.h>
 #include <Poco/StreamCopier.h>
 
@@ -198,7 +199,7 @@ bool UploadAFile(Poco::Net::FTPClientSession& ftp, const std::string& localFileN
 
 static bool DownloadFileList(
     novac::ILogger& log,
-    novac::LogContext context,
+    novac::LogContext /*context*/,
     const Configuration::CUserConfiguration& userSettings,
     Poco::Net::FTPClientSession& ftp,
     const std::string& directory,
