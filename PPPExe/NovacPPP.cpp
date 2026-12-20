@@ -1,4 +1,3 @@
-#include "stdafx.h"
 #include <SpectralEvaluation/StringUtils.h>
 #include <PPPLib/MFC/CString.h>
 #include <PPPLib/MFC/CStringTokenizer.h>

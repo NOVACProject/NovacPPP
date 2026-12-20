@@ -82,58 +82,6 @@ void CPostProcessingStatistics::InsertAcception(const novac::CString& serial)
     singleLock.Unlock();
 }
 
-unsigned long CPostProcessingStatistics::GetRejectionNum(const novac::CString& serial, ReasonForScanRejection reason)
-{
-    // look for the correct instrument
-    std::list<CInstrumentStats>::const_iterator pos = m_instrumentStats.begin();
-    while (pos != m_instrumentStats.end())
-    {
-        CInstrumentStats& stat = (CInstrumentStats&)*(pos++);
-
-        // this is the instrument. Retrieve the data
-        if (Equals(stat.serial, serial))
-        {
-            switch (reason)
-            {
-            case ReasonForScanRejection::SkySpectrumSaturated:       return stat.saturatedSkySpecNum;
-            case ReasonForScanRejection::SkySpectrumDark:             return stat.darkSkySpecNum;
-            case ReasonForScanRejection::SkySpectrumTooLongExposureTime: return stat.tooLongExpTime;
-            case ReasonForScanRejection::CompletenessLow:          return stat.lowCompletenessNum;
-            case ReasonForScanRejection::NoPlume:                  return stat.noPlumeNum;
-            };
-        }
-    }
-
-    // shouldn't happen
-    return 0;
-}
-
-unsigned long CPostProcessingStatistics::GetAcceptionNum(const novac::CString& serial)
-{
-    // look for the correct instrument
-    std::list<CInstrumentStats>::const_iterator pos = m_instrumentStats.begin();
-    while (pos != m_instrumentStats.end())
-    {
-        CInstrumentStats& stat = (CInstrumentStats&)*(pos++);
-
-        // this is the instrument. Retrieve the data
-        if (Equals(stat.serial, serial))
-        {
-            return stat.acceptedScans;
-        }
-    }
-
-    // shouldn't happen
-    return 0;
-
-}
-
-void CPostProcessingStatistics::InsertEvaluatedSpectrum(double timeUsed)
-{
-    ++nSpectraEvaluated;
-    timeSpentOnEvaluations += timeUsed;
-}
-
 void CPostProcessingStatistics::WriteStatToFile(const novac::CString& file)
 {
     novac::CSingleLock singleLock(&g_processingStatCritSect);

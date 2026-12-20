@@ -39,10 +39,6 @@ public:
         CGeometryCalculationInfo& operator=(const CGeometryCalculationInfo& info2);
     };
 
-    /** Retrieve the plume height from a measurement using one scanning-instrument
-            with an given assumption of the wind-direction 	*/
-    static double GetPlumeHeight_OneInstrument(const novac::CGPSData source, const novac::CGPSData gps, double WindDirection, double alpha_center_of_mass, double phi_center_of_mass);
-
     /** Calculates the plume-height for a scan, assuming that the plume originates
                 at the postition given in 'source' and that the centre of the plume is
                 at the scan angle 'plumeCentre' (in degrees). The direction of the wind
@@ -60,15 +56,6 @@ public:
                 the resulting plume height is the altitude of the plume in meters above sea level...
             @return true on success */
     bool CalculateGeometry(const novac::CPlumeInScanProperty& plume1, const novac::CDateTime& startTime1, const novac::CPlumeInScanProperty& plume2, const novac::CDateTime& startTime2, const Configuration::CInstrumentLocation locations[2], Geometry::CGeometryResult& result);
-
-    /** Calculate the plume-height using the scan found in the given evaluation-file.
-            @param windDirection - the assumed wind-direction at the time the measurement was made
-            @param result - will on successful return be filled with information on the result
-                the resulting plume height is the altitude of the plume in meters above sea level...
-                the estimated error is based on the error in wind-direction and the error in estimating
-                    the plume centre position.
-            @return true on success */
-    bool CalculatePlumeHeight(const novac::CString& evalLog, size_t scanIndex, Meteorology::WindField& windField, Configuration::CInstrumentLocation location, CGeometryResult& result);
 
     /** Calculate the wind direction using the scan found in the given evaluation-file.
             @param absolutePlumeHeight - the assumed plume height (in meters above sea level)

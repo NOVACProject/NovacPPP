@@ -136,14 +136,6 @@ private:
         const novac::CDateTime& startTime,
         Configuration::CInstrumentLocation& instrLocation);
 
-    /** Appends the evaluated flux to the appropriate log file.
-        @param scan - the scan itself, also containing information about the evaluation and the flux.
-        @return SUCCESS if operation completed sucessfully. */
-    RETURN_CODE WriteFluxResult(
-        novac::LogContext context,
-        const Flux::FluxResult& fluxResult,
-        const Evaluation::CScanResult* result);
-
 
     static FluxQuality CompletessFluxQuality(const Flux::FluxResult& fluxResult);
 

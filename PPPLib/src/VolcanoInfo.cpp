@@ -43,36 +43,6 @@ CVolcanoInfo::Volcano::Volcano(const novac::CString& name, const novac::CString&
     }
 }
 
-void CVolcanoInfo::AddVolcano(const novac::CString& name, const novac::CString& number, const novac::CString& country, double latitude, double longitude, double altitude, double hoursToGMT, int observatory)
-{
-    novac::CString simpleName = SimplifyString(name);
-
-    m_volcanoes.push_back(Volcano(name, simpleName, number, country, latitude, longitude, altitude, hoursToGMT, observatory));
-
-    ++m_volcanoNum;
-}
-
-void CVolcanoInfo::UpdateVolcano(unsigned int index, const novac::CString& name, const novac::CString& number, const novac::CString& country, double latitude, double longitude, double altitude, double hoursToGMT, int observatory)
-{
-    if (index >= this->m_volcanoNum)
-    {
-        AddVolcano(name, number, country, latitude, longitude, altitude, hoursToGMT, observatory);
-    }
-    else
-    {
-        Volcano& volcano = m_volcanoes.at(index);
-        volcano.m_name.Format(name);
-        SimplifyString(name, volcano.m_simpleName);
-        volcano.m_number.Format(number);
-        volcano.m_country.Format(country);
-        volcano.m_peakHeight = altitude;
-        volcano.m_peakLatitude = latitude;
-        volcano.m_peakLongitude = longitude;
-        volcano.m_observatory = observatory;
-        volcano.m_hoursToGMT = hoursToGMT;
-    }
-}
-
 unsigned int CVolcanoInfo::GetVolcanoIndex(const novac::CString& name)
 {
     static unsigned int lastIndex = 0;
@@ -274,7 +244,6 @@ void CVolcanoInfo::InitializeDatabase()
 
 
     m_volcanoNum = (unsigned int)m_volcanoes.size();
-    m_preConfiguredVolcanoNum = m_volcanoNum;
 }
 
 

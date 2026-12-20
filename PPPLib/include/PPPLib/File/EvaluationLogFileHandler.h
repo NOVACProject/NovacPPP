@@ -33,10 +33,6 @@ public:
     /** Reads the conents of the provided evaluation log and fills in all the members of this class. */
     RETURN_CODE ReadEvaluationLog();
 
-    /** Writes the contents of the array 'm_scan' to a new evaluation-log file */
-    // TODO:refactor the software version here, this isn't that pretty.
-    RETURN_CODE WriteEvaluationLog(const std::string& fileName, novac::SpectrometerModel spectrometerModel, int softwareMajorNumber, int softwareMinorNumber);
-
     /** Appends the evaluation result of one spectrum to the given string.
             @param info - the information about the spectrum
             @param result - the evaluation result, can be NULL

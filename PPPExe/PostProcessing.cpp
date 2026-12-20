@@ -1,4 +1,3 @@
-#include "stdafx.h"
 #include "PostProcessing.h"
 #include "Common/Common.h"
 #include <SpectralEvaluation/File/File.h>

@@ -268,11 +268,6 @@ void CString::Remove(char character)
     m_data.erase(std::remove(m_data.begin(), m_data.end(), character), m_data.end());
 }
 
-void CString::Replace(char character, char replacement)
-{
-    std::replace(m_data.begin(), m_data.end(), character, replacement);
-}
-
 int CString::Find(char ch) const
 {
     const char* pt = strchr(m_data.c_str(), int(ch));

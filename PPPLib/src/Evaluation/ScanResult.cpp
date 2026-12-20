@@ -174,24 +174,9 @@ double CScanResult::GetShift(size_t spectrumNum, size_t specieNum) const
     return this->GetFitParameter(spectrumNum, specieNum, SHIFT);
 }
 
-double CScanResult::GetShiftError(size_t spectrumNum, size_t specieNum) const
-{
-    return this->GetFitParameter(spectrumNum, specieNum, SHIFT_ERROR);
-}
-
 double CScanResult::GetSqueeze(size_t spectrumNum, size_t specieNum) const
 {
     return this->GetFitParameter(spectrumNum, specieNum, SQUEEZE);
-}
-
-double CScanResult::GetSqueezeError(size_t spectrumNum, size_t specieNum) const
-{
-    return this->GetFitParameter(spectrumNum, specieNum, SQUEEZE_ERROR);
-}
-
-double CScanResult::GetDelta(size_t spectrumNum) const
-{
-    return this->m_spec[spectrumNum].m_delta;
 }
 
 double CScanResult::GetChiSquare(size_t spectrumNum) const
@@ -254,51 +239,6 @@ bool CScanResult::RemoveMark(size_t index, int MARK_FLAG)
     return m_spec[index].RemoveMark(MARK_FLAG);
 }
 
-/** Returns the latitude of the system */
-double CScanResult::GetLatitude() const
-{
-    for (unsigned int k = 0; k < m_specNum; ++k)
-    {
-        const CSpectrumInfo& info = m_specInfo[k];
-        if (fabs(info.m_gps.m_latitude) > 1e-2)
-            return info.m_gps.m_latitude;
-    }
-    return 0.0;
-}
-
-/** Returns the longitude of the system */
-double CScanResult::GetLongitude() const
-{
-    for (unsigned int k = 0; k < m_specNum; ++k)
-    {
-        const CSpectrumInfo& info = m_specInfo[k];
-        if (fabs(info.m_gps.m_longitude) > 1e-2)
-            return info.m_gps.m_longitude;
-    }
-    return 0.0;
-}
-/** Returns the altitude of the system */
-double CScanResult::GetAltitude() const
-{
-    for (unsigned int k = 0; k < m_specNum; ++k)
-    {
-        const CSpectrumInfo& info = m_specInfo[k];
-        if (fabs(info.m_gps.m_altitude) > 1e-2)
-            return info.m_gps.m_altitude;
-    }
-    return 0.0;
-}
-
-/** Returns the compass-direction of the system */
-double CScanResult::GetCompass() const
-{
-    if (m_specNum == 0)
-        return 0.0;
-
-    const CSpectrumInfo& info = m_specInfo.front();
-    return info.m_compass;
-}
-
 /** Returns the battery-voltage of the sky spectrum */
 float CScanResult::GetBatteryVoltage() const
 {
@@ -307,36 +247,6 @@ float CScanResult::GetBatteryVoltage() const
 
     const CSpectrumInfo& info = m_specInfo.front();
     return info.m_batteryVoltage;
-}
-
-/** Returns the cone angle of the scanning instrument */
-double CScanResult::GetConeAngle() const
-{
-    if (m_specNum == 0)
-        return 90.0;
-
-    const CSpectrumInfo& info = m_specInfo.front();
-    return info.m_coneAngle;
-}
-
-/** Returns the pitch of the scanning instrument */
-double CScanResult::GetPitch() const
-{
-    if (m_specNum == 0)
-        return 90.0;
-
-    const CSpectrumInfo& info = m_specInfo.front();
-    return info.m_pitch;
-}
-
-/** Returns the roll of the scanning instrument */
-double CScanResult::GetRoll() const
-{
-    if (m_specNum == 0)
-        return 90.0;
-
-    const CSpectrumInfo& info = m_specInfo.front();
-    return info.m_roll;
 }
 
 std::string CScanResult::GetSerial() const
@@ -391,10 +301,4 @@ RETURN_CODE CScanResult::GetStopTime(size_t index, CDateTime& t) const
 void CScanResult::SetInstrumentType(NovacInstrumentType type)
 {
     this->m_instrumentType = type;
-}
-
-/** Sets the type of the instrument used */
-NovacInstrumentType CScanResult::GetInstrumentType() const
-{
-    return this->m_instrumentType;
 }

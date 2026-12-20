@@ -25,18 +25,9 @@ public:
     /** The number of volcanoes that are configured */
     unsigned int m_volcanoNum;
 
-    /** This is the number of volcanoes that are automatically
-        configured. Any additional volcanoes are configured
-        by the user... */
-    unsigned int m_preConfiguredVolcanoNum;
-
     // -------------------------------------------------------------
     // --------------------- PUBLIC METHODS ------------------------
     // -------------------------------------------------------------
-
-    /** Adds a new volcano to the list */
-    void AddVolcano(const novac::CString& name, const novac::CString& number, const novac::CString& country, double latitude, double longitude, double altitude, double hoursToGMT = 0.0, int observatory = 1);
-    void UpdateVolcano(unsigned int index, const novac::CString& name, const novac::CString& number, const novac::CString& country, double latitude, double longitude, double altitude, double hoursToGMT = 0.0, int observatory = 1);
 
     /** Retrieves the name of the volcano with the given index */
     void GetVolcanoName(unsigned int index, novac::CString& name);

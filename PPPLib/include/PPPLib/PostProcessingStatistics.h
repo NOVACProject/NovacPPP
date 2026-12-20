@@ -38,17 +38,6 @@ public:
     /** Inserts information on a accepted scan from a certain instrument into the database. */
     void InsertAcception(const novac::CString& serial);
 
-    /** Retrieves the number of rejected full scans due to the specified reason */
-    unsigned long GetRejectionNum(const novac::CString& serial, ReasonForScanRejection reason);
-
-    /** Retrieves the number of accepted full scans */
-    unsigned long GetAcceptionNum(const novac::CString& serial);
-
-    /** Inserts the successful evaluation of a single spectrum into the statistics.
-        This also increases the counter on the total amount of time used on
-        evaluating spectra */
-    void InsertEvaluatedSpectrum(double timeUsed);
-
     /** Creates a small output file containing the statistical results */
     void WriteStatToFile(const novac::CString& file);
 
