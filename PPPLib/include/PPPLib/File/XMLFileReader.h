@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <SpectralEvaluation/DateTime.h>
 #include <PPPLib/MFC/CString.h>
 #include <PPPLib/MFC/CStdioFile.h>

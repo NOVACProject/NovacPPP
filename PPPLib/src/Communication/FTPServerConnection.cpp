@@ -13,6 +13,7 @@
 #include <SpectralEvaluation/ThreadUtils.h>
 #include <Poco/Net/FTPClientSession.h>
 #include <Poco/Net/NetException.h>
+#include <thread>
 #include <Poco/Path.h>
 #include <Poco/StreamCopier.h>
 
