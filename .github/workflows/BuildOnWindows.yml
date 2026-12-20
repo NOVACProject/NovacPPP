@@ -1,0 +1,41 @@
+name: C/C++ [Windows]
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  # Configuration type to build.
+  BUILD_CONFIGURATION: Release
+  # vcpkg keeps the built Poco packages here, so the cache step can restore them.
+  VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}\vcpkg-cache
+
+jobs:
+  build:
+
+    # windows-latest has Visual Studio 2026 (and no Visual Studio 2022).
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v5
+      with:
+        submodules: recursive
+    - name: Restore the vcpkg package cache
+      uses: actions/cache@v4
+      with:
+        path: vcpkg-cache
+        key: vcpkg-poco-x64-windows-${{ hashFiles('.github/workflows/BuildOnWindows.yml') }}
+    - name: Install Poco
+      run: |
+        New-Item -ItemType Directory -Force vcpkg-cache | Out-Null
+        vcpkg install poco:x64-windows
+    - name: Run CMake to Create Project Files
+      run: cmake -G "Visual Studio 18 2026" -A x64 -B build -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" .
+    - name: Build
+      run: cmake --build build --config ${{env.BUILD_CONFIGURATION}} --parallel
+    - name: Run Tests
+      working-directory: ./bin/${{env.BUILD_CONFIGURATION}}
+      run: ./PPPTests.exe
