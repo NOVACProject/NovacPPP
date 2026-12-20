@@ -90,8 +90,6 @@ void CStratosphereCalculator::CalculateVCDs(const std::list <Evaluation::CExtend
 
     // remove the old stratospheric output-file
     // TODO: ImplementMe
-    //fileName.Format("%s%cStratosphere.txt", (const char*)m_userSettings.m_outputDirectory,  Poco::Path::separator());
-    //DeleteFile(fileName);
 
 
     // make the list of measurements
@@ -276,4 +274,3 @@ void CStratosphereCalculator::WriteResultToFile(CMeasurementDay& measDay, double
     fclose(f);
     return;
 }
-

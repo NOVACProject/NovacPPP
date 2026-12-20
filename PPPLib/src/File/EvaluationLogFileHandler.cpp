@@ -985,7 +985,6 @@ void CEvaluationLogFileHandler::ParseFluxInformation(Meteorology::WindField& win
     double windSpeed = 10, windDirection = 0, plumeHeight = 1000;
     Meteorology::MeteorologySource windSpeedSource = Meteorology::MeteorologySource::User;
     Meteorology::MeteorologySource windDirectionSource = Meteorology::MeteorologySource::User;
-    // Meteorology::MeteorologySource plumeHeightSource = Meteorology::MeteorologySource::User;
     char source[512];
 
     // read the additional scan-information, line by line
@@ -1045,13 +1044,6 @@ void CEvaluationLogFileHandler::ParseFluxInformation(Meteorology::WindField& win
             continue;
         }
 
-        /* pt = strstr(szLine, "plumeheightsource=");
-        if (nullptr != pt)
-        {
-            sscanf(pt + 18, "%s", source);
-            plumeHeightSource = Meteorology::StringToMetSource(source);
-            continue;
-            } */
     }
 }
 
@@ -1094,9 +1086,6 @@ void CEvaluationLogFileHandler::SortScans()
     // Then sort the array
     std::sort(begin(m_scan), end(m_scan), [&](const Evaluation::CScanResult& r1, const Evaluation::CScanResult& r2)
               { return r1.GetSkyStartTime() < r2.GetSkyStartTime(); });
-
-    //	CEvaluationLogFileHandler::SortScans(m_scan);
-    // CEvaluationLogFileHandler::BubbleSortScans(m_scan);
 
     return;
 }

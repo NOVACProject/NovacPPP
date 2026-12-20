@@ -8,8 +8,6 @@ namespace Configuration
 class CUserConfiguration;
 }
 
-// #include <afxtempl.h>
-
 /** The class <b>CContinuationOfProcessing</b> is used to keep track of
     what has already been done when continuing an old processing run.
     This class is only used if userSettings.m_fIsContinuation == true */

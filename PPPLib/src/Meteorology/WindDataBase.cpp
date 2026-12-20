@@ -449,19 +449,9 @@ bool CWindDataBase::GetWindField_Nearest(const novac::CDateTime& time, const nov
 bool CWindDataBase::GetWindField_Bilinear(const novac::CDateTime& /*time*/, const novac::CGPSData& /*location*/, WindField& /*windField*/) const
 {
 
-    //// First make a reasonability check to make sure that the database is ok with this
-    //if(time.windData.GetCount() < 4)
-    //	return false;
-
     //// 1. -------- Find four data-points that encloses the given location ---------
     //WindField wf11, wf12, wf21, wf22;
     //double dist11 = 1e99, dist12 = 1e99, dist21 = 1e99, dist22 = 1e99;
-
-    //// loop through all locations to find the four closest ones
-    //POSITION pos = time.windData.GetHeadPosition();
-    //while(pos != NULL){
-    //	const WindData &data = time.windData.GetNext(pos);
-    //	const novac::CGPSData &dataPos = GetLocation(data.location);
 
     //	// compare the position with the given one
     //	double dist = Common::GPSDistance(location.m_latitude, location.m_longitude, dataPos.m_latitude, dataPos.m_longitude);
@@ -503,41 +493,6 @@ bool CWindDataBase::GetWindField_Bilinear(const novac::CDateTime& /*time*/, cons
     //
     //// 2.  --------------- Check the data ----------------
 
-    //// this algorithm assumes that the grid is regular. Make sure that this is the case.
-    ////  start by extracting the four corners of the rectangle
-    //double x1, x2, y1, y2, trams;
-    //wf11.GetValidPosition(y1, x1, trams);
-    //wf22.GetValidPosition(y2, x2, trams);
-    //
-    //// now check that each data point has it's lat equal to x1 or x2 and it's lon equal to y1 or y2.
-    //double tmpLat, tmpLon, tmpAlt;
-    //wf12.GetValidPosition(tmpLat, tmpLon, tmpAlt);
-    //if(fabs(tmpLat - y2) > 1e-4 || fabs(tmpLon - x1) > 1e-4)
-    //	return false;
-    //wf21.GetValidPosition(tmpLat, tmpLon, tmpAlt);
-    //if(fabs(tmpLat - y1) > 1e-4 || fabs(tmpLon - x2) > 1e-4)
-    //	return false;
-    //
-    //// 3. -------- Make the interpolation ---------
-    //
-    //// to make this, we need to extract the u and v components and interpolate them
-    ////	separately
-    //double u11, u12, u21, u22;
-    //double v11, v12, v21, v22;
-    //int nFound = 0;
-    //u11 = wf11.GetWindSpeed() * cos(DEGREETORAD * wf11.GetWindDirection());
-    //v11 = wf11.GetWindSpeed() * sin(DEGREETORAD * wf11.GetWindDirection());
-    //u12 = wf12.GetWindSpeed() * cos(DEGREETORAD * wf12.GetWindDirection());
-    //v12 = wf12.GetWindSpeed() * sin(DEGREETORAD * wf12.GetWindDirection());
-    //u21 = wf21.GetWindSpeed() * cos(DEGREETORAD * wf21.GetWindDirection());
-    //v21 = wf21.GetWindSpeed() * sin(DEGREETORAD * wf21.GetWindDirection());
-    //u22 = wf22.GetWindSpeed() * cos(DEGREETORAD * wf22.GetWindDirection());
-    //v22 = wf22.GetWindSpeed() * sin(DEGREETORAD * wf22.GetWindDirection());
-
-    //// the lat and long of the point we want to extract
-    //double x = location.m_longitude;
-    //double y = location.m_latitude;
-
     ////  The interpolated u and v components (from http://en.wikipedia.org/wiki/Bilinear_interpolation)
     //double u_interp = u11 * (x2 - x)*(y2 - y) + u21 * (x - x1)*(y2 - y) + 
     //                  u12 * (x2 - x)*(y - y1) + u22 * (x - x1)*(y - y1);
@@ -546,19 +501,9 @@ bool CWindDataBase::GetWindField_Bilinear(const novac::CDateTime& /*time*/, cons
     //                  v12 * (x2 - x)*(y - y1) + v22 * (x - x1)*(y - y1);
     //v_interp /= (x2 - x1)*(y2 - y1);
 
-    //// Finally put together the u and v to a wind speed and direction
-    //double wd = RADTODEGREE * atan2(v_interp, u_interp);
-    //double ws = sqrt(u_interp * u_interp + v_interp * v_interp);	
-
-    //// extract the position
-    //pos = time.windData.GetHeadPosition();
-    //const WindData &data = time.windData.GetAt(pos);
-    //const novac::CGPSData &dataPos = GetLocation(data.location);
-
     //// Construct the wind field
     //windField = WindField(ws, data.ws_err, data.ws_src, wd, data.wd_err, data.ws_src, time.validFrom, time.validTo, dataPos.m_latitude, dataPos.m_longitude, dataPos.m_altitude);
 
-    //return true;
     return false;
 }
 

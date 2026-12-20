@@ -1348,7 +1348,6 @@ void CPostProcessing::InsertCalculatedGeometriesIntoDatabase(novac::LogContext c
             {
                 // get the location of the instrument at the time of the measurement
                 // TODO: This was retrieved but not used further down. Should it be used?
-                // const auto location = m_setup.GetInstrumentLocation(result.m_instrumentSerial1, result.m_averageStartTime);
 
                 // get the time-interval that the measurement is valid for
                 CDateTime validFrom = result.m_averageStartTime;
