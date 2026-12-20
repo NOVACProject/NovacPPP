@@ -114,7 +114,7 @@ void Common::GetFileName(novac::CString& fileName)
     fileName = fileName.Right(length - position - 1);
 }
 
-void Common::CopyFile(const novac::CString& oldName, const novac::CString& newName)
+void Common::CopyFileTo(const novac::CString& oldName, const novac::CString& newName)
 {
     Poco::File oldFile(oldName.std_str());
     if (!oldFile.exists())

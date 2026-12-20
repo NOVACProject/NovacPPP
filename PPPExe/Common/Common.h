@@ -56,7 +56,7 @@ public:
 
     /** Copies the file to the new file location.
         @throws std::invalid_argument if the old file does not exist. */
-    static void CopyFile(const novac::CString& oldName, const novac::CString& newName);
+    static void CopyFileTo(const novac::CString& oldName, const novac::CString& newName);
 
     /** m_exePath will be set to the path where the application resides,
         This is set once at application startup and should never be changed. */
