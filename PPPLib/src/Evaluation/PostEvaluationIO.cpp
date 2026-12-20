@@ -143,7 +143,6 @@ RETURN_CODE Evaluation::PostEvaluationIO::WriteEvaluationResult(
 
     string.AppendFormat("\tvolcano=%s\n", (const char*)instrLocation->m_volcano);
     string.AppendFormat("\tsite=%s\n", (const char*)instrLocation->m_locationName);
-    // string.AppendFormat("\tobservatory=%s\n",       m_common.SimplifyString(spectrometer.m_scanner.observatory));
 
     string.AppendFormat("\tserial=%s\n", result->GetSerial().c_str());
     string.AppendFormat("\tspectrometer=%s\n", instrLocation->m_spectrometerModel.c_str());
@@ -181,7 +180,6 @@ RETURN_CODE Evaluation::PostEvaluationIO::WriteEvaluationResult(
     // 0.1 Create an flux-information part and write it to the same file
     windField.GetWindSpeedSource(wsSrc);
     windField.GetWindDirectionSource(wdSrc);
-    // windField.GetPlumeHeightSource(phSrc);
 
         // Get the information on where the plume is seen
     const double plumeCompleteness = result->m_plumeProperties.completeness.ValueOrDefault(NOT_A_NUMBER);
@@ -192,7 +190,6 @@ RETURN_CODE Evaluation::PostEvaluationIO::WriteEvaluationResult(
     string.AppendFormat("\tflux=%.4lf\n", result->GetFlux()); // ton/day
     string.AppendFormat("\twindspeed=%.4lf\n", windField.GetWindSpeed());
     string.AppendFormat("\twinddirection=%.4lf\n", windField.GetWindDirection());
-    // string.AppendFormat("\tplumeheight=%.2lf\n",  windField.GetPlumeHeight());
     string.AppendFormat("\twindspeedsource=%s\n", (const char*)wsSrc);
     string.AppendFormat("\twinddirectionsource=%s\n", (const char*)wdSrc);
     string.AppendFormat("\tplumeheightsource=%s\n", (const char*)phSrc);
@@ -501,4 +498,3 @@ RETURN_CODE Evaluation::PostEvaluationIO::AppendToPakFileSummaryFile(
 
     return RETURN_CODE::SUCCESS;
 }
-

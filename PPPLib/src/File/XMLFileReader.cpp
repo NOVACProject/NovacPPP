@@ -219,23 +219,6 @@ int CXMLFileReader::Parse_PathItem(const novac::CString& label, std::string& pat
     }
 }
 
-int CXMLFileReader::Parse_LongItem(const novac::CString& label, long& number)
-{
-
-    while (nullptr != (szToken = NextToken()))
-    {
-
-        if (IsClosingTag(label, szToken))
-        {
-            return 1;
-        }
-
-        number = std::atol(szToken);
-    }
-
-    return 0;
-}
-
 int CXMLFileReader::Parse_FloatItem(const novac::CString& label, double& number)
 {
     while (nullptr != (szToken = NextToken()))
@@ -322,27 +305,6 @@ int CXMLFileReader::Parse_SizeItem(const novac::CString& label, size_t& number)
         {
             return 0;
         }
-    }
-
-    return 0;
-}
-
-int CXMLFileReader::Parse_IPNumber(const novac::CString& label, std::uint8_t& ip0, std::uint8_t& ip1, std::uint8_t& ip2, std::uint8_t& ip3)
-{
-    while (nullptr != (szToken = NextToken()))
-    {
-        int i0, i1, i2, i3;
-
-        if (IsClosingTag(label, szToken))
-        {
-            return 1;
-        }
-
-        sscanf(szToken, "%d.%d.%d.%d", &i0, &i1, &i2, &i3);
-        ip0 = (std::uint8_t)i0;
-        ip1 = (std::uint8_t)i1;
-        ip2 = (std::uint8_t)i2;
-        ip3 = (std::uint8_t)i3;
     }
 
     return 0;

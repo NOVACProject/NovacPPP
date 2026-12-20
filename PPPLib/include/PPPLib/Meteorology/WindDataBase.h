@@ -98,9 +98,6 @@ private:
         WindData(const WindData& other) = default;
         WindData& operator=(const WindData& other) = default;
 
-        bool HasWindSpeed() const { return ws != NOT_A_NUMBER; }
-        bool HasWindDirection() const { return wd != NOT_A_NUMBER; }
-
         /** This is the position where this wind field is valid
             If equal to -1 then this is valid everywhere */
         int location = -1;

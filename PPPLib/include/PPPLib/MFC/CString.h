@@ -101,10 +101,6 @@ public:
     /** Call this member function to remove instances of ch from the string. Comparisons for the character are case-sensitive. */
     void Remove(char character);
 
-    /** Call this member function to replace instances of the given character in the string with with the other character.
-        Comparisons for the character are case-sensitive. */
-    void Replace(char character, char replacement);
-
     // ---------------------- Conversion -----------------------
 
     // explicit conversion to const char*

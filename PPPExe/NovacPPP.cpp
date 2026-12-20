@@ -1,4 +1,3 @@
-#include "stdafx.h"
 #include <SpectralEvaluation/StringUtils.h>
 #include <PPPLib/MFC/CString.h>
 #include <PPPLib/MFC/CStringTokenizer.h>
@@ -235,26 +234,6 @@ protected:
     void uninitialize()
     {
         Poco::Util::Application::uninitialize();
-    }
-
-    void defineOptions(Poco::Util::OptionSet& optionSet)
-    {
-        Poco::Util::Application::defineOptions(optionSet);
-        // 
-        // optionSet.addOption(
-        //         Poco::Util::Option("WorkDir", "W", "The working directory")
-        //                 .required(false)
-        //                 .repeatable(true)
-        //                 .argument("file")
-        //                 .callback(Poco::Util::OptionCallback<NovacPPPApplication>(this, &NovacPPPApplication::handleMyOpt))
-        // );
-    }
-
-    void handleMyOpt(const std::string& name, const std::string& value)
-    {
-        std::cout << "Setting option " << name << " to " << value << std::endl;
-        this->config().setString(name, value);
-        std::cout << "The option is now " << this->config().getString(name) << std::endl;
     }
 
     int main(const std::vector<std::string>& arguments)

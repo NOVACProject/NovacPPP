@@ -46,12 +46,6 @@ public:
 
     int Parse_SizeItem(const novac::CString& label, size_t& number);
 
-    /** General parsing of a single, simple long integer item */
-    int Parse_LongItem(const novac::CString& label, long& number);
-
-    /** General parsing of a single, simple long integer item */
-    int Parse_IPNumber(const novac::CString& label, std::uint8_t& ip0, std::uint8_t& ip1, std::uint8_t& ip2, std::uint8_t& ip3);
-
     /** General parsing of a date */
     int Parse_Date(const novac::CString& label, novac::CDateTime& datum);
 

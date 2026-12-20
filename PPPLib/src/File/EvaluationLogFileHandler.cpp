@@ -985,7 +985,6 @@ void CEvaluationLogFileHandler::ParseFluxInformation(Meteorology::WindField& win
     double windSpeed = 10, windDirection = 0, plumeHeight = 1000;
     Meteorology::MeteorologySource windSpeedSource = Meteorology::MeteorologySource::User;
     Meteorology::MeteorologySource windDirectionSource = Meteorology::MeteorologySource::User;
-    // Meteorology::MeteorologySource plumeHeightSource = Meteorology::MeteorologySource::User;
     char source[512];
 
     // read the additional scan-information, line by line
@@ -1045,13 +1044,6 @@ void CEvaluationLogFileHandler::ParseFluxInformation(Meteorology::WindField& win
             continue;
         }
 
-        /* pt = strstr(szLine, "plumeheightsource=");
-        if (nullptr != pt)
-        {
-            sscanf(pt + 18, "%s", source);
-            plumeHeightSource = Meteorology::StringToMetSource(source);
-            continue;
-            } */
     }
 }
 
@@ -1095,9 +1087,6 @@ void CEvaluationLogFileHandler::SortScans()
     std::sort(begin(m_scan), end(m_scan), [&](const Evaluation::CScanResult& r1, const Evaluation::CScanResult& r2)
               { return r1.GetSkyStartTime() < r2.GetSkyStartTime(); });
 
-    //	CEvaluationLogFileHandler::SortScans(m_scan);
-    // CEvaluationLogFileHandler::BubbleSortScans(m_scan);
-
     return;
 }
 
@@ -1125,134 +1114,6 @@ bool CEvaluationLogFileHandler::IsSorted()
     }
 
     return true; // no un-ordered scans were found
-}
-
-RETURN_CODE CEvaluationLogFileHandler::WriteEvaluationLog(const std::string& fileName, novac::SpectrometerModel spectrometerModel, int softwareMajorNumber, int softwareMinorNumber)
-{
-    novac::CString string;
-    novac::CString wsSrc, wdSrc, phSrc;
-    novac::CDateTime startTime;
-
-    // 1. Test if the file already exists, if so then return false
-    if (Filesystem::IsExistingFile(fileName))
-        return RETURN_CODE::FAIL;
-
-    // 2. Write the file
-    FILE* f = fopen(fileName.c_str(), "w");
-
-    for (size_t scanIndex = 0; scanIndex < this->m_scan.size(); ++scanIndex)
-    {
-        Evaluation::CScanResult& scan = this->m_scan[scanIndex];
-        Meteorology::WindField& wind = this->m_windField[scanIndex];
-
-        scan.GetStartTime(0, startTime);
-
-        // ----------------- Create the additional scan-information ----------------------
-        string.Format("\n<scaninformation>\n");
-        string.AppendFormat("\tdate=%02d.%02d.%04d\n", startTime.day, startTime.month, startTime.year);
-        string.AppendFormat("\tstarttime=%02d:%02d:%02d\n", startTime.hour, startTime.minute, startTime.second);
-        string.AppendFormat("\tcompass=%.1lf\n", scan.GetCompass());
-        string.AppendFormat("\ttilt=%.1lf\n", scan.GetPitch());
-        string.AppendFormat("\tlat=%.6lf\n", scan.GetLatitude());
-        string.AppendFormat("\tlong=%.6lf\n", scan.GetLongitude());
-        string.AppendFormat("\talt=%ld\n", scan.GetAltitude());
-
-        string.AppendFormat("\tvolcano=%s\n", m_specInfo.m_volcano.c_str());
-        string.AppendFormat("\tsite=%s\n", m_specInfo.m_site.c_str());
-        string.AppendFormat("\tobservatory=%s\n", m_specInfo.m_observatory.c_str());
-
-        string.AppendFormat("\tserial=%s\n", scan.GetSerial().c_str());
-
-        string.AppendFormat("\tspectrometer=%s\n", m_specInfo.m_specModelName.c_str());
-
-        if (!spectrometerModel.IsUnknown())
-        {
-            string.AppendFormat("\tspectrometer_maxIntensity=%lf\n", spectrometerModel.maximumIntensityForSingleReadout);
-            string.AppendFormat("\tspectrometer_numPixels=%d\n", spectrometerModel.numberOfPixels);
-        }
-
-        string.AppendFormat("\tchannel=%d\n", m_specInfo.m_channel);
-        string.AppendFormat("\tconeangle=%.1lf\n", scan.GetConeAngle());
-        string.AppendFormat("\tinterlacesteps=%d\n", m_specInfo.m_interlaceStep);
-        string.AppendFormat("\tstartchannel=%d\n", m_specInfo.m_startChannel);
-        string.AppendFormat("\tspectrumlength=%d\n", 2048);
-        string.AppendFormat("\tflux=%.2lf\n", scan.GetFlux());
-        string.AppendFormat("\tbattery=%.2f\n", scan.GetBatteryVoltage());
-        string.AppendFormat("\ttemperature=%.2f\n", scan.GetTemperature());
-
-        // The mode
-        string.AppendFormat("\tmode=%s\n", novac::ToString(scan.m_measurementMode).c_str());
-
-        // The type of instrument used...
-        string.AppendFormat("\tinstrumenttype=%s\n", novac::ToString(scan.m_instrumentType).c_str());
-
-        // Finally, the version of the file and the version of the program
-        string.Append("\tversion=2.0\n");
-        string.AppendFormat("\tsoftwareversion=%d.%02d\n", softwareMajorNumber, softwareMinorNumber);
-        string.AppendFormat("\tcompiledate=%s\n", __DATE__);
-
-        string.Append("</scaninformation>\n\n");
-        fprintf(f, "%s", string.c_str());
-
-        // ----------------- Create the flux-information ----------------------
-        wind.GetWindSpeedSource(wsSrc);
-        wind.GetWindDirectionSource(wdSrc);
-        //		wind.GetPlumeHeightSource(phSrc);
-        string.Format("<fluxinfo>\n");
-        string.AppendFormat("\tflux=%.4lf\n", scan.GetFlux());
-        string.AppendFormat("\twindspeed=%.4lf\n", wind.GetWindSpeed());
-        string.AppendFormat("\twinddirection=%.4lf\n", wind.GetWindDirection());
-        //		string.AppendFormat("\tplumeheight=%.2lf\n",			wind.GetPlumeHeight());
-        string.AppendFormat("\twindspeedsource=%s\n", (const char*)wsSrc);
-        string.AppendFormat("\twinddirectionsource=%s\n", (const char*)wdSrc);
-        string.AppendFormat("\tplumeheightsource=%s\n", (const char*)phSrc);
-        // if(fabs(spectrometer.m_scanner.compass) > 360.0)
-        //	string.AppendFormat("\tcompasssource=compassreading\n");
-        // else
-        //	string.AppendFormat("\tcompasssource=user\n");
-        string.Append("</fluxinfo>\n");
-        fprintf(f, "%s", string.c_str());
-
-        // ----------------------- write the header --------------------------------
-        if (m_instrumentType == novac::NovacInstrumentType::Gothenburg)
-        {
-            string.Format("#scanangle\t");
-        }
-        else if (m_instrumentType == novac::NovacInstrumentType::Heidelberg)
-        {
-            string.Format("#observationangle\tazimuth\t");
-        }
-        string.Append("starttime\tstoptime\tname\tspecsaturation\tfitsaturation\tdelta\tchisquare\texposuretime\tnumspec\t");
-
-        for (size_t itSpecie = 0; itSpecie < scan.GetSpecieNum(0); ++itSpecie)
-        {
-            const std::string specieName = scan.GetSpecieName(0, itSpecie);
-            string.AppendFormat("column(%s)\tcolumnerror(%s)\t", specieName.c_str(), specieName.c_str());
-            string.AppendFormat("shift(%s)\tshifterror(%s)\t", specieName.c_str(), specieName.c_str());
-            string.AppendFormat("squeeze(%s)\tsqueezeerror(%s)\t", specieName.c_str(), specieName.c_str());
-        }
-        string.Append("isgoodpoint\toffset\tflag");
-        string.Append("\n<spectraldata>\n");
-
-        fprintf(f, "%s", string.c_str());
-
-        // ------------------- Then write the parameters for each spectrum ---------------------------
-        for (size_t itSpectrum = 0; itSpectrum < scan.GetEvaluatedNum(); ++itSpectrum)
-        {
-            // 3a. Pretty print the result and the spectral info into a string
-            FormatEvaluationResult(&scan.GetSpectrumInfo(itSpectrum), scan.GetResult(itSpectrum), m_instrumentType, 0.0, scan.GetSpecieNum(itSpectrum), string);
-
-            // 3b. Write it to the evaluation log file
-            fprintf(f, "%s", string.c_str());
-            fprintf(f, "\n");
-        }
-        fprintf(f, "</spectraldata>\n");
-    }
-
-    // Remember to close the file
-    fclose(f);
-
-    return RETURN_CODE::SUCCESS;
 }
 
 RETURN_CODE CEvaluationLogFileHandler::FormatEvaluationResult(const novac::CSpectrumInfo* info, const novac::CEvaluationResult* result, novac::NovacInstrumentType iType, double maxIntensity, size_t nSpecies, novac::CString& string)

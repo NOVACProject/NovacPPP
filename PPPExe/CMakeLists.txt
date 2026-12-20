@@ -13,17 +13,11 @@ add_subdirectory(Stratosphere)
 # Add the different components
 add_executable(NovacPPP
     ${CMAKE_CURRENT_LIST_DIR}/NovacPPP.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/ObservatoryInfo.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/ObservatoryInfo.h
     ${CMAKE_CURRENT_LIST_DIR}/PostProcessing.cpp
     ${CMAKE_CURRENT_LIST_DIR}/PostProcessing.h
 
     ${NPP_COMMON_HEADERS} 
     ${NPP_COMMON_SOURCES}
-    ${NPP_COMMON_SPECTRA_HEADERS}
-    ${NPP_COMMON_SPECTRA_SOURCES}
-    ${NPP_COMMON_SPECTRUM_FORMAT_HEADERS}
-    ${NPP_COMMON_SPECTRUM_FORMAT_SOURCES}
     ${NPP_STRATOSPHERE_HEADERS}
     ${NPP_STRATOSPHERE_SOURCES}
 )
@@ -47,11 +41,8 @@ ENDIF()
 IF(WIN32)
     #Organize the files into folders, for ease of use (Windows and Visual Studio only)
     source_group("Header Files\\Common"                 FILES ${NPP_COMMON_HEADERS})
-    source_group("Header Files\\Configuration"          FILES ${NPP_CONFIGURATION_HEADERS})
     source_group("Header Files\\Stratosphere"           FILES ${NPP_STRATOSPHERE_HEADERS})
 
     source_group("Source Files\\Common"                 FILES ${NPP_COMMON_SOURCES})
-    source_group("Source Files\\Configuration"          FILES ${NPP_CONFIGURATION_SOURCES})
     source_group("Source Files\\Stratosphere"           FILES ${NPP_STRATOSPHERE_SOURCES})
 endif()
-

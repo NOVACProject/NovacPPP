@@ -483,22 +483,6 @@ int CWindSpeedCalculator::CalculateWindSpeed(const novac::CString &evalLog1, con
         //		the two directions gets decreased with the scanAngle
         distance *= cos(scanAngle * DEGREETORAD);
     }
-    else
-    {
-        // for Heidelberg instrument: recover the distance along the plume
-        //	from the plume height and the two measurement directions used
-        //	(alpha=angle from zenith; beta=azimuth angle)
-        // int halfLength= scan.GetEvaluatedNum() / 2;
-        // double alpha1 = DEGREETORAD * scan.GetScanAngle(halfLength);
-        // double alpha2 = DEGREETORAD * scan.GetScanAngle(halfLength+1);
-        // double beta1  = DEGREETORAD * scan.GetScanAngle2(halfLength);
-        // double beta2  = DEGREETORAD * scan.GetScanAngle2(halfLength+1);
-        // distance		= m_settings.plumeHeight *
-        //							sqrt ( (tan(alpha1)*sin(beta1)-tan(alpha2)*sin(beta2))*
-        //											(tan(alpha1)*sin(beta1)-tan(alpha2)*sin(beta2)) +
-        //											(tan(alpha1)*cos(beta1)-tan(alpha2)*cos(beta2))*
-        //											(tan(alpha1)*cos(beta1)-tan(alpha2)*cos(beta2)) );
-    }
 
     // 2. Get the average delay, for all datapoints where the correlation is > 0.9
     double *goodDelays = new double[m_length];
@@ -622,10 +606,6 @@ RETURN_CODE CWindSpeedCalculator::CalculateCorrelation(const novac::CString &eva
     {
         ShowMessage("Failed to correlate time-series, no windspeed could be derived");
 
-        // Tell the world that we've tried to make a correlation calculation but failed
-        // Evaluation::CScanResult &scan = reader[0].m_scan[scanIndex[0]];
-        // scan.GetDate(0, date);
-
         // Clean up and return
         delete series[0];
         delete series[1];
@@ -639,11 +619,6 @@ RETURN_CODE CWindSpeedCalculator::CalculateCorrelation(const novac::CString &eva
     if (RETURN_CODE::SUCCESS != CalculateDelay(delay, series[1], series[0], m_settings))
     {
         ShowMessage("Failed to correlate time-series, no windspeed could be derived");
-
-        // Tell the world that we've tried to make a correlation calculation but failed
-        // Evaluation::CScanResult &scan = reader[0].m_scan[scanIndex[0]];
-        // scan.GetDate(0, date);
-        // PostWindMeasurementResult(0, 0, 0, m_startTime, stopTime, scan.GetSerial());
 
         // Clean up and return
         delete series[0];
@@ -668,8 +643,6 @@ RETURN_CODE CWindSpeedCalculator::CalculateCorrelation(const novac::CString &eva
     }
 
     // 5. Return the results of the calculation
-
-    //	WriteWindMeasurementLog(calc, evalLog1, reader[0].m_scan[scanIndex[0]], INSTR_GOTHENBURG);
 
     // 6. Clean up a little bit.
     delete series[0];

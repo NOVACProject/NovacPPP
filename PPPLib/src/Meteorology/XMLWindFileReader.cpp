@@ -378,8 +378,3 @@ int CXMLWindFileReader::Parse_WindField(Meteorology::CWindDataBase& dataBase)
 
     return 1;
 }
-
-int CXMLWindFileReader::WriteWindFile(const novac::CString& fileName, const Meteorology::CWindDataBase& dataBase)
-{
-    return dataBase.WriteToFile(fileName);
-}

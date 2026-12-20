@@ -90,10 +90,6 @@ public:
 
     const Flux::FluxResult& GetFluxResult() const { return m_flux; }
 
-    /** Returns true if the automatic judgment considers this flux
-        measurement to be a good measurement */
-    bool IsFluxOk() const { return (m_flux.m_fluxQualityFlag != FluxQuality::Red); }
-
     /** Set the flux to the given value. ONLY USED FOR READING EVALUATION-LOGS */
     void SetFlux(double flux) { this->m_flux.m_flux = flux; }
 
@@ -102,27 +98,6 @@ public:
 
     /** returns the number of spectra evaluated */
     size_t GetEvaluatedNum() const { return m_specNum; }
-
-    /** Returns the latitude of the system */
-    double GetLatitude() const;
-
-    /** Returns the longitude of the system */
-    double GetLongitude() const;
-
-    /** Returns the altitude of the system */
-    double GetAltitude() const;
-
-    /** Returns the compass-direction of the system */
-    double GetCompass() const;
-
-    /** Returns the cone angle of the scanning instrument */
-    double GetConeAngle() const;
-
-    /** Returns the pitch (tilt) of the scanning instrument */
-    double GetPitch() const;
-
-    /** Returns the roll (scan-angle offset) of the scanning instrument */
-    double GetRoll() const;
 
     /** Returns the battery-voltage of the sky spectrum */
     float GetBatteryVoltage() const;
@@ -213,14 +188,6 @@ public:
             evaluated spectra.*/
     double GetShift(size_t spectrumNum, size_t specieNum) const;
 
-    /** returns the error for the SHIFT parameter for specie number
-            'specieNum' and spectrum number 'specNum'
-        @param specieNum - the zero based index into the list of species
-            to evaluate for
-        @param spectrumNum - the zero based index into the list of
-            evaluated spectra.*/
-    double GetShiftError(size_t spectrumNum, size_t specieNum) const;
-
     /** returns the SQUEEZE parameter for specie number 'specieNum' and
             spectrum number 'specNum'
         @param specieNum - the zero based index into the list of species
@@ -229,40 +196,10 @@ public:
             evaluated spectra.*/
     double GetSqueeze(size_t spectrumNum, size_t specieNum) const;
 
-    /** returns the error for the SQUEEZE parameter for specie number
-            'specieNum' and spectrum number 'specNum'
-        @param specieNum - the zero based index into the list of species
-            to evaluate for
-        @param spectrumNum - the zero based index into the list of
-            evaluated spectra.*/
-    double GetSqueezeError(size_t spectrumNum, size_t specieNum) const;
-
-    /** @return the delta of the fit for spectrum number 'spectrumNum'
-        @param spectrumNum - the spectrum number (zero-based) for
-            which the delta value is desired */
-    double GetDelta(size_t spectrumNum) const;
-
     /** @return the chi-square of the fit for spectrum number 'spectrumNum'
         @param spectrumNum - the spectrum number (zero-based) for
             which the delta value is desired */
     double GetChiSquare(size_t spectrumNum) const;
-
-    /** returns the number of spectra averaged to get evaluated
-            spectrum number 'spectrumNum'
-        @return the number of spectra averaged. */
-    long GetSpecNum(size_t spectrumNum) const { return (IsValidSpectrumIndex(spectrumNum)) ? m_specInfo[spectrumNum].m_numSpec : 0; }
-
-    /** returns the expsure time of evaluated spectrum number 'spectrumNum'
-            in ms  */
-    long GetExposureTime(size_t spectrumNum) const { return (IsValidSpectrumIndex(spectrumNum)) ? m_specInfo[spectrumNum].m_exposureTime : 0; }
-
-    /** returns the peak intensity of evaluated spectrum number 'spectrumNum'
-        (the maximum intensity of the whole spectrum). */
-    float GetPeakIntensity(size_t spectrumNum) const { return (IsValidSpectrumIndex(spectrumNum)) ? m_specInfo[spectrumNum].m_peakIntensity : 0; }
-
-    /** returns the fit intensity of evaluated spectrum number 'spectrumNum'
-        (the maximum intensity int the fit region of the spectrum). */
-    float GetFitIntensity(size_t spectrumNum) const { return (IsValidSpectrumIndex(spectrumNum)) ? m_specInfo[spectrumNum].m_fitIntensity : 0; }
 
     /** returns the electronic offset in spectrum number 'spectrumNum' */
     float GetElectronicOffset(size_t spectrumNum) const { return (IsValidSpectrumIndex(spectrumNum)) ? m_specInfo[spectrumNum].m_offset : 0; }
@@ -271,14 +208,8 @@ public:
         given spectrum */
     size_t GetSpecieNum(size_t spectrumNum) const { return (IsValidSpectrumIndex(spectrumNum)) ? m_spec[spectrumNum].m_referenceResult.size() : 0; }
 
-    /** returns the specie name */
-    const std::string GetSpecieName(size_t spectrumNum, size_t specieNum) const { return (IsValidSpectrumIndex(spectrumNum)) ? m_spec[spectrumNum].m_referenceResult[specieNum].m_specieName : "NA"; }
-
     /** Sets the type of the instrument used */
     void SetInstrumentType(novac::NovacInstrumentType type);
-
-    /** Returns the type of the instrument used */
-    novac::NovacInstrumentType GetInstrumentType() const;
 
 private:
 

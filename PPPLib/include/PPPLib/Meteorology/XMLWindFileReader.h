@@ -45,10 +45,6 @@ public:
         @return 0 on success */
     void ReadWindDirectory(novac::LogContext context, const novac::CString& directory, Meteorology::CWindDataBase& dataBase, const novac::CDateTime* dateFrom = NULL, const novac::CDateTime* dateTo = NULL);
 
-    /** Writes an wind-field file in the NPPP-format
-        @return 0 on success */
-    int WriteWindFile(const novac::CString& fileName, const Meteorology::CWindDataBase& dataBase);
-
 private:
 
     /** Reads a 'windfield' section */

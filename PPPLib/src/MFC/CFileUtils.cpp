@@ -17,15 +17,6 @@ void CFileUtils::GetFileName(CString& fileName)
     fileName = fileName.Right(length - position - 1);
 }
 
-void CFileUtils::GetDirectory(CString& fileName)
-{
-    int position = fileName.ReverseFind('\\');
-    if (position >= 0)
-    {
-        fileName = fileName.Left(position + 1);
-    }
-}
-
 bool CFileUtils::GetInfoFromFileName(const CString fileName, CDateTime& start, CString& serial, int& channel, MeasurementMode& mode)
 {
     CString sDate, sTime;

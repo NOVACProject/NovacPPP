@@ -427,10 +427,6 @@ void DownloadData(
                 {
                     DownloadDataFromDir(log, context, userSettings, ftp, nextDownloadItem.path + nextDownloadItem.fileName, downloadedFiles);
                 }
-                else
-                {
-                    // ShowMessage("Ignoring directory '" + nextDownloadItem.path + nextDownloadItem.fileName + "'. The date is out of scope");
-                }
             }
             else
             {

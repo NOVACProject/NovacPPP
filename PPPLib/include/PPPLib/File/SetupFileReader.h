@@ -27,10 +27,6 @@ public:
         @throws FileIoException if the file could not be read */
     void ReadSetupFile(const novac::CString& fileName, Configuration::CNovacPPPConfiguration& setup);
 
-    /** This takes care of writing the contents of a setup data-structure to file
-        Only the part regarding the instrument's location will be written to the file */
-    RETURN_CODE WriteSetupFile(const novac::CString& fileName, const Configuration::CNovacPPPConfiguration& setup);
-
 private:
     /** Parses an individual location section */
     void Parse_Location(Configuration::CLocationConfiguration& loc);

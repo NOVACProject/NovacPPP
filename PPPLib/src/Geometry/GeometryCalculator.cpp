@@ -444,7 +444,6 @@ bool CGeometryCalculator::CalculateGeometry(const CPlumeInScanProperty& plume1, 
 
     // 7c. Remember to add the altitude of the lowest scanner to the plume height to get the total plume altitude
     result.m_plumeAltitude += std::min(locations[0].m_altitude, locations[1].m_altitude);
-    // double plumeAltitudeRelativeToScanner0	= result.m_plumeAltitude - locations[0].m_altitude;
 
     // 8. Also store the date the measurements were made and the average-time
     const double timeDifference = CDateTime::Difference(startTime1, startTime2);
@@ -558,81 +557,6 @@ double CGeometryCalculator::GetWindDirection(const CGPSData source, double plume
     const double windDirection = GpsMath::Bearing(intersectionPoint, source);
 
     return windDirection;
-}
-
-bool CGeometryCalculator::CalculatePlumeHeight(const novac::CString& evalLog, size_t scanIndex, Meteorology::WindField& windField, Configuration::CInstrumentLocation location, Geometry::CGeometryResult& result)
-{
-    // extract the location of the instrument
-    const CGPSData scannerPos = location.GpsData();
-
-    // Extract the location of the source
-    const unsigned int volcanoIndex = g_volcanoes.GetVolcanoIndex(location.m_volcano);
-    const CGPSData source = g_volcanoes.GetPeak(volcanoIndex);
-
-    // 3. Read the evaluation-log
-    FileHandler::CEvaluationLogFileHandler reader(m_log, evalLog.std_str(), m_userSettings.m_molecule);
-    if (RETURN_CODE::SUCCESS != reader.ReadEvaluationLog())
-    {
-        return false;
-    }
-
-    // 4. Get the scan-angles around which the plumes are centred
-    std::string message;
-    auto plumeProperties = CalculatePlumeProperties(reader.m_scan[scanIndex], m_userSettings.m_molecule, message);
-    if (plumeProperties == nullptr || !plumeProperties->completeness.HasValue())
-    {
-        return false; // <-- cannot see the plume
-    }
-    if (plumeProperties->completeness.Value() < m_userSettings.m_calcGeometry_CompletenessLimit + 0.01)
-    {
-        return false; // <-- cannot see enough of the plume
-    }
-
-    // calculate the plume height
-    const novac::Nullable<double> plumeHeight = CGeometryCalculator::GetPlumeHeight(source, windField.GetWindDirection(), scannerPos, location.m_compass, plumeProperties->plumeCenter.Value(), location.m_coneangle, location.m_tilt);
-
-    // Check that the plume height is reasonable
-    if (!plumeHeight.HasValue())
-    {
-        return false;
-    }
-
-    // Also try to estimate the error in the plume height measurement
-    const double windDirection_plus = windField.GetWindDirection() + std::max(windField.GetWindDirectionError(), 5.0);
-    const double windDirection_minus = windField.GetWindDirection() - std::max(windField.GetWindDirectionError(), 5.0);
-
-    // the error in plume height due to the uncertainty in wind direction
-    const novac::Nullable<double> plumeHeight_plus_wd = CGeometryCalculator::GetPlumeHeight(source, windDirection_plus, scannerPos, location.m_compass, plumeProperties->plumeCenter.Value(), location.m_coneangle, location.m_tilt);
-    const novac::Nullable<double> plumeHeight_minus_wd = CGeometryCalculator::GetPlumeHeight(source, windDirection_minus, scannerPos, location.m_compass, plumeProperties->plumeCenter.Value(), location.m_coneangle, location.m_tilt);
-
-    // the error in plume height due to the uncertainty in the plume centre position
-    const novac::Nullable<double> plumeHeight_plus_pc = CGeometryCalculator::GetPlumeHeight(source, windField.GetWindDirection(), scannerPos, location.m_compass, plumeProperties->plumeCenter.Value() + plumeProperties->plumeCenterError.Value(), location.m_coneangle, location.m_tilt);
-    const novac::Nullable<double> plumeHeight_minus_pc = CGeometryCalculator::GetPlumeHeight(source, windField.GetWindDirection(), scannerPos, location.m_compass, plumeProperties->plumeCenter.Value() - plumeProperties->plumeCenterError.Value(), location.m_coneangle, location.m_tilt);
-
-    // the total error in plume height
-    novac::Nullable<double> plumeHeightErr;
-    if (plumeHeight_plus_wd.HasValue() && plumeHeight_minus_wd.HasValue() && plumeHeight_plus_pc.HasValue() && plumeHeight_minus_pc.HasValue())
-    {
-        plumeHeightErr = std::sqrt(
-            std::pow(plumeHeight_plus_wd.Value() - plumeHeight_minus_wd.Value(), 2.0) +
-            std::pow(plumeHeight_plus_pc.Value() - plumeHeight_minus_pc.Value(), 2.0));
-    }
-
-    if (plumeHeightErr.Value() > m_userSettings.m_calcGeometry_MaxPlumeAltError)
-    {
-        return false;
-    }
-
-    reader.m_scan[scanIndex].GetStartTime(0, result.m_averageStartTime);
-    result.m_plumeAltitude = plumeHeight.Value() + location.m_altitude;
-    result.m_plumeAltitudeError = plumeHeightErr;
-    result.m_windDirection = novac::Nullable<double>();
-    result.m_windDirectionError = 0.0;
-    result.m_plumeCentre1 = plumeProperties->plumeCenter;
-    result.m_plumeCentreError1 = plumeProperties->plumeCenterError;
-    result.m_calculationType = Meteorology::MeteorologySource::GeometryCalculationSingleInstrument;
-
-    return true;
 }
 
 bool CGeometryCalculator::CalculateWindDirection(const novac::CPlumeInScanProperty& plume, const novac::CDateTime& startTime, const Geometry::PlumeHeight& absolutePlumeHeight, const Configuration::CInstrumentLocation& location, Geometry::CGeometryResult& result)
@@ -763,22 +687,4 @@ double CGeometryCalculator::GetWindDirection(const CGPSData source, const CGPSDa
         wd += 360; //because atan2 returns values between -pi...+pi
 
     return wd;
-}
-
-double CGeometryCalculator::GetPlumeHeight_OneInstrument(const CGPSData source, const CGPSData gps, double WindDirection, double alpha_center_of_mass, double phi_center_of_mass)
-{
-    //horizontal distance between instrument and source:
-    double distance_to_source = GpsMath::Distance(gps, source);
-
-    //angle (in rad) pointing from instrument to source (with respect to north, clockwise):
-    double angle_to_source_rad = DEGREETORAD * GpsMath::Bearing(gps.m_latitude, gps.m_longitude, source.m_latitude, source.m_longitude);
-
-    //the two angles for the measured center of mass of the plume converted to rad:
-    double alpha_cm_rad = DEGREETORAD * alpha_center_of_mass;
-    double phi_cm_rad = DEGREETORAD * phi_center_of_mass;
-
-    double WindDirection_rad = DEGREETORAD * WindDirection;
-
-    return 1 / std::tan(alpha_cm_rad) * std::sin(angle_to_source_rad - WindDirection_rad) / std::sin(phi_cm_rad - WindDirection_rad) * distance_to_source;
-
 }
