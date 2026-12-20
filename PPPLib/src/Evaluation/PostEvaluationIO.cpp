@@ -106,7 +106,7 @@ bool Evaluation::PostEvaluationIO::GetArchivingfileName(
 
 RETURN_CODE Evaluation::PostEvaluationIO::WriteEvaluationResult(
     novac::ILogger& log,
-    novac::LogContext context,
+    novac::LogContext /*context*/,
     const std::string& outputDirectory,
     novac::SpectrometerModel spectrometerModel,
     const std::unique_ptr<CScanResult>& result,

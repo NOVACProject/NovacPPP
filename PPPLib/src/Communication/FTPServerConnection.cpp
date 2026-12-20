@@ -198,7 +198,7 @@ bool UploadAFile(Poco::Net::FTPClientSession& ftp, const std::string& localFileN
 
 static bool DownloadFileList(
     novac::ILogger& log,
-    novac::LogContext context,
+    novac::LogContext /*context*/,
     const Configuration::CUserConfiguration& userSettings,
     Poco::Net::FTPClientSession& ftp,
     const std::string& directory,
