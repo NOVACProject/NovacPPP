@@ -31,7 +31,7 @@ jobs:
     - name: Install Poco
       run: |
         New-Item -ItemType Directory -Force vcpkg-cache | Out-Null
-        vcpkg install poco:x64-windows
+        vcpkg install "poco[net,util,xml]:x64-windows"
     - name: Run CMake to Create Project Files
       run: cmake -G "Visual Studio 18 2026" -A x64 -B build -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" .
     - name: Build
